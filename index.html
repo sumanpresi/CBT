@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBT Therapy – Personal Reference</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --sage:    #4a7c6f;
+    --sage-lt: #d4ece6;
+    --slate:   #3d5a6e;
+    --slate-lt:#dce8f0;
+    --sand:    #f5f1eb;
+    --ink:     #1e2a24;
+    --mid:     #6b7b74;
+    --white:   #ffffff;
+    --border:  #c9d8d3;
+    --amber:   #c07c3a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--sand);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--sage);
+    color: var(--white);
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 48px;
+    background: var(--sand);
+    clip-path: ellipse(56% 100% at 50% 100%);
+  }
+  header .eyebrow {
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    opacity: .75;
+    margin-bottom: .4rem;
+  }
+  header h1 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    line-height: 1.15;
+    font-weight: 400;
+  }
+  header h1 em { font-style: italic; opacity: .85; }
+  header p.sub {
+    margin-top: .7rem;
+    font-size: 13.5px;
+    opacity: .8;
+    max-width: 56ch;
+  }
+
+  /* ── NAV TABS ── */
+  nav.tabs {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    padding: 1.4rem 2rem .8rem;
+    position: sticky;
+    top: 0;
+    background: var(--sand);
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+  }
+  nav.tabs button {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    color: var(--mid);
+    padding: .4rem .9rem;
+    border-radius: 20px;
+    font-size: 12.5px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all .18s;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  nav.tabs button:hover { border-color: var(--sage); color: var(--sage); }
+  nav.tabs button.active {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: var(--white);
+  }
+
+  /* ── MAIN GRID ── */
+  main {
+    padding: 1.8rem 2rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section { display: none; }
+  .section.visible { display: block; }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--sage);
+    margin-bottom: 1.4rem;
+    padding-bottom: .5rem;
+    border-bottom: 2px solid var(--sage-lt);
+  }
+
+  /* ── CARD GRID ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1.1rem;
+    margin-bottom: 2rem;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+    transition: box-shadow .18s, transform .18s;
+  }
+  .card:hover {
+    box-shadow: 0 4px 18px rgba(74,124,111,.12);
+    transform: translateY(-2px);
+  }
+  .card-head {
+    background: var(--sage-lt);
+    padding: .65rem 1rem;
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--sage);
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .card-head .icon { font-size: 16px; }
+  .card-body {
+    padding: .8rem 1rem;
+  }
+  .card-body ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+  }
+  .card-body ul li {
+    font-size: 13px;
+    color: var(--ink);
+    padding: .3rem .6rem;
+    border-radius: 6px;
+    background: var(--sand);
+    display: flex;
+    align-items: flex-start;
+    gap: .4rem;
+  }
+  .card-body ul li::before {
+    content: '›';
+    color: var(--sage);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* slate variant for book 2 */
+  .card.slate .card-head {
+    background: var(--slate-lt);
+    color: var(--slate);
+  }
+  .card.slate .card-body ul li::before { color: var(--slate); }
+
+  /* ── PROCESS FLOW (OWICAN) ── */
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .7rem;
+    margin-bottom: 2rem;
+    align-items: flex-start;
+  }
+  .flow-step {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: .7rem 1rem;
+    min-width: 160px;
+    flex: 1;
+  }
+  .flow-step h4 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--sage);
+    margin-bottom: .4rem;
+    font-weight: 600;
+  }
+  .flow-step ul {
+    list-style: none;
+    font-size: 12.5px;
+    color: var(--mid);
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+  }
+  .flow-arrow {
+    font-size: 20px;
+    color: var(--border);
+    align-self: center;
+    flex-shrink: 0;
+  }
+
+  /* ── QUICK GUIDE TABLE ── */
+  .qg-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+  .qg-table th {
+    background: var(--sage);
+    color: var(--white);
+    padding: .6rem 1rem;
+    text-align: left;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .04em;
+  }
+  .qg-table td {
+    padding: .55rem 1rem;
+    border-bottom: 1px solid var(--sage-lt);
+    font-size: 13px;
+  }
+  .qg-table tr:last-child td { border-bottom: none; }
+  .qg-table tr:hover td { background: var(--sand); }
+  .badge {
+    display: inline-block;
+    background: var(--sage-lt);
+    color: var(--sage);
+    border-radius: 4px;
+    padding: 1px 7px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .badge.amber { background: #fdecd7; color: var(--amber); }
+  .badge.slate { background: var(--slate-lt); color: var(--slate); }
+
+  /* ── SEARCH BAR ── */
+  .search-wrap {
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: .6rem 1rem .6rem 2.4rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    background: var(--white);
+    outline: none;
+    transition: border-color .18s;
+  }
+  .search-wrap input:focus { border-color: var(--sage); }
+  .search-wrap .ico {
+    position: absolute;
+    left: .75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--mid);
+    font-size: 15px;
+  }
+
+  /* ── ACCORDION for worry types ── */
+  details {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: .7rem;
+    overflow: hidden;
+  }
+  summary {
+    padding: .75rem 1rem;
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor: pointer;
+    color: var(--ink);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    user-select: none;
+  }
+  summary::after {
+    content: '▸';
+    margin-left: auto;
+    color: var(--mid);
+    font-size: 12px;
+    transition: transform .2s;
+  }
+  details[open] summary::after { transform: rotate(90deg); }
+  details .acc-body {
+    padding: 0 1rem 1rem;
+    font-size: 13px;
+    color: var(--mid);
+  }
+  details .acc-body ul {
+    list-style: disc;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--mid);
+    padding: 1.5rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 2rem 1rem 1.8rem; }
+    main { padding: 1.2rem 1rem 3rem; }
+    nav.tabs { padding: 1rem 1rem .6rem; }
+    .flow-arrow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Personal Reference · Therapy in a Nutshell &amp; Think CBT</p>
+  <h1>CBT &amp; Mental Wellness<br><em>Toolkit</em></h1>
+  <p class="sub">A digest of both mind maps — tools, frameworks, and exercises at a glance.</p>
+</header>
+
+<nav class="tabs" id="tabNav">
+  <button class="active" onclick="show('anxiety')">Anxiety</button>
+  <button onclick="show('owican')">OWICAN Process</button>
+  <button onclick="show('cognitive')">Cognitive Tools</button>
+  <button onclick="show('locus')">Locus of Control</button>
+  <button onclick="show('decision')">Decision Paralysis</button>
+  <button onclick="show('cbt-exercises')">CBT Exercises</button>
+  <button onclick="show('all')">All Topics</button>
+</nav>
+
+<main>
+
+<!-- ═══ ANXIETY ═══ -->
+<section class="section visible" id="s-anxiety">
+  <h2 class="section-title">Anxiety Management</h2>
+
+  <h3 style="font-size:13px;color:var(--mid);margin-bottom:.8rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;">The Anxiety Cycle</h3>
+  <div class="flow" style="margin-bottom:1.6rem;">
+    <div class="flow-step"><h4>Stimulus</h4></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><h4>Interpretation of Danger</h4></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><h4>FFE Response</h4><ul><li>Fight</li><li>Flight</li><li>Escape</li></ul></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><h4>Avoidance vs Facing</h4></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><h4>Relief to Safety</h4></div>
+  </div>
+
+  <h3 style="font-size:13px;color:var(--mid);margin-bottom:.8rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;">Quickstart Guide</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-head"><span class="icon">🩺</span> Medical &amp; Physical</div>
+      <div class="card-body"><ul>
+        <li>See a doctor</li>
+        <li>Check vitamin deficiencies</li>
+        <li>Exercise and movement</li>
+        <li>Decrease caffeine</li>
+        <li>Sleep hygiene</li>
+      </ul></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="icon">🧘</span> Practice</div>
+      <div class="card-body"><ul>
+        <li>Mindfulness practice</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <h3 style="font-size:13px;color:var(--mid);margin:.4rem 0 .8rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;">Anxiety Troubleshooting</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-head"><span class="icon">🔍</span> Common Drivers</div>
+      <div class="card-body"><ul>
+        <li>Worry</li>
+        <li>Body sensations</li>
+        <li>Overwhelm</li>
+        <li>Avoidance</li>
+        <li>Trauma</li>
+        <li>Perfectionism</li>
+        <li>Catastrophising</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ OWICAN ═══ -->
+<section class="section" id="s-owican">
+  <h2 class="section-title">Emotional Processing – OWICAN</h2>
+  <p style="font-size:13px;color:var(--mid);margin-bottom:1.4rem;">A structured 5-step process for working through difficult emotions.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-head"><span class="icon">👁️</span> O – Observe</div>
+      <div class="card-body"><ul>
+        <li>Notice and name emotions</li>
+        <li>Physical sensations</li>
+        <li>Thoughts as patterns</li>
+      </ul></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="icon">💓</span> W – Willing to Feel</div>
+      <div class="card-body"><ul>
+        <li>Sit with feelings</li>
+        <li>Grounding skills</li>
+        <li>Nervous system calming</li>
+        <li>Lean in</li>
+      </ul></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="icon">✍️</span> I – Investigate</div>
+      <div class="card-body"><ul>
+        <li>Write and talk</li>
+        <li>Clarify messages</li>
+        <li>Identify distortions</li>
+      </ul></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="icon">🎯</span> C – Choose</div>
+      <div class="card-body"><ul>
+        <li>Locus of control</li>
+        <li>Values clarification</li>
+      </ul></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="icon">✅</span> A – Act and Accept</div>
+      <div class="card-body"><ul>
+        <li>Small actions</li>
+        <li>Accepting the unchangeable</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COGNITIVE ═══ -->
+<section class="section" id="s-cognitive">
+  <h2 class="section-title">Cognitive Strategies</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-head"><span class="icon">⬛⬜</span> Reframing Black &amp; White Thinking</div>
+      <div class="card-body"><ul>
+        <li>Identify B/W words</li>
+        <li>Both/And statements</li>
+        <li>Specific details</li>
+      </ul></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="icon">🗣️</span> Defusion for Intrusive Thoughts</div>
+      <div class="card-body"><ul>
+        <li>Name the story</li>
+        <li>Thank the mind</li>
+        <li>Acknowledge without acting</li>
+      </ul></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="icon">⚡</span> Turning Regret into Action</div>
+      <div class="card-body"><ul>
+        <li>Identify values</li>
+        <li>Channel energy</li>
+        <li>Forgiveness</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <h3 style="font-size:13px;color:var(--mid);margin:.4rem 0 .8rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;">Habit Building</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-head"><span class="icon">🏗️</span> Building Habits</div>
+      <div class="card-body"><ul>
+        <li>Intention setting</li>
+        <li>Focus areas</li>
+        <li>Tracking changes</li>
+      </ul></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="icon">🆘</span> Featured Topic – Safety &amp; Crisis</div>
+      <div class="card-body"><ul>
+        <li>Safety plan</li>
+        <li>Warning signs</li>
+        <li>Coping strategies</li>
+        <li>Support contacts</li>
+      </ul></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="icon">🌊</span> Life Overwhelm Reset</div>
+      <div class="card-body"><ul>
+        <li>Pause and reframe</li>
+        <li>Self-care actions</li>
+        <li>Ask for help</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LOCUS ═══ -->
+<section class="section" id="s-locus">
+  <h2 class="section-title">Locus of Control</h2>
+  <p style="font-size:13px;color:var(--mid);margin-bottom:1.4rem;">Sort problems by what you can actually influence — stop wasting energy on the rest.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-head" style="background:#e8f5e9;color:#2e7d32;"><span class="icon">🟢</span> What I Can Control</div>
+      <div class="card-body"><ul>
+        <li>My actions</li>
+        <li>My frame (mindset)</li>
+        <li>Skills and habits</li>
+      </ul></div>
+    </div>
+    <div class="card">
+      <div class="card-head" style="background:#fff9c4;color:#a07d00;"><span class="icon">🟡</span> What I Can Influence</div>
+      <div class="card-body"><ul>
+        <li>Relationships</li>
+        <li>Feedback loops</li>
+        <li>Societal contribution</li>
+      </ul></div>
+    </div>
+    <div class="card">
+      <div class="card-head" style="background:#fce4ec;color:#c62828;"><span class="icon">🔴</span> What I Can't Control</div>
+      <div class="card-body"><ul>
+        <li>Other's actions</li>
+        <li>Society</li>
+        <li>The past</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DECISION PARALYSIS ═══ -->
+<section class="section" id="s-decision">
+  <h2 class="section-title">Overcoming Decision Paralysis</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-head"><span class="icon">💛</span> Emotion Regulation</div>
+      <div class="card-body"><ul>
+        <li>Release fear</li>
+        <li>Accept imperfection</li>
+        <li>Manage discomfort</li>
+      </ul></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="icon">🧠</span> Executive Function</div>
+      <div class="card-body"><ul>
+        <li>Gain options</li>
+        <li>Visual roadmap</li>
+        <li>Break down tasks</li>
+        <li>Set deadlines</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CBT EXERCISES ═══ -->
+<section class="section" id="s-cbt-exercises">
+  <h2 class="section-title">Think CBT – Tools &amp; Exercises</h2>
+  <p style="font-size:13px;color:var(--mid);margin-bottom:1.4rem;">Structured exercises organised by category.</p>
+
+  <div class="card-grid">
+    <div class="card slate">
+      <div class="card-head"><span class="icon">💞</span> Relationship Resilience</div>
+      <div class="card-body"><ul>
+        <li>Angels and Devils Worksheet</li>
+        <li>Acceptance, Change, or Tolerate (ACT)</li>
+        <li>Unresolvable Differences &amp; Deal Breakers</li>
+      </ul></div>
+    </div>
+    <div class="card slate">
+      <div class="card-head"><span class="icon">📈</span> Progress &amp; Resilience</div>
+      <div class="card-body"><ul>
+        <li>CBT Learning Log (Ex 42)</li>
+        <li>Personal Resilience Plan (Ex 41)
+          <br><small style="color:var(--mid);">→ Triggers &amp; High-risk Situations</small>
+          <br><small style="color:var(--mid);">→ Signs of Unhelpful Habits</small>
+          <br><small style="color:var(--mid);">→ Relapse &amp; Resilience Strategies</small>
+        </li>
+      </ul></div>
+    </div>
+    <div class="card slate">
+      <div class="card-head"><span class="icon">🎡</span> Emotional Awareness</div>
+      <div class="card-body"><ul>
+        <li>Wheel of Emotions (Ex 39)</li>
+        <li>Strong Feelings and Beliefs</li>
+        <li>Unhelpful Behaviours</li>
+      </ul></div>
+    </div>
+    <div class="card slate">
+      <div class="card-head"><span class="icon">🌬️</span> Mindfulness Micro Exercises</div>
+      <div class="card-body"><ul>
+        <li>Abdominal Breathing (Ex 36)</li>
+        <li>Aware Breathing (Ex 37)</li>
+        <li>Five-Minute Daily Recharge (Ex 38)</li>
+      </ul></div>
+    </div>
+    <div class="card slate">
+      <div class="card-head"><span class="icon">😰</span> Anxiety &amp; Behavioural Tools</div>
+      <div class="card-body"><ul>
+        <li>Graded Hierarchy of Situations (Ex 30)</li>
+        <li>Behavioural Experiment (Ex 31)
+          <br><small style="color:var(--mid);">→ Target &amp; Alternative Beliefs</small>
+          <br><small style="color:var(--mid);">→ Predictions &amp; Outcomes</small>
+          <br><small style="color:var(--mid);">→ Evaluation &amp; Revised Assumptions</small>
+        </li>
+        <li>CBT Responsibility Pie Chart (Ex 16)</li>
+      </ul></div>
+    </div>
+    <div class="card slate">
+      <div class="card-head"><span class="icon">🕰️</span> Cognitive Defusion &amp; Perspective</div>
+      <div class="card-body"><ul>
+        <li>Time-Traveller's Log (Ex 23)
+          <br><small style="color:var(--mid);">→ Past Loss &amp; Rumination</small>
+          <br><small style="color:var(--mid);">→ Future Threat &amp; Worry</small>
+          <br><small style="color:var(--mid);">→ Present Vitality &amp; Mindfulness</small>
+        </li>
+        <li>Speed Up / Slow Down (Ex 21)</li>
+        <li>Word Translation (Ex 22)</li>
+        <li>Four Layers of Abstraction (Ex 18)</li>
+        <li>Noticing the Thought (Ex 17)</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ALL ═══ -->
+<section class="section" id="s-all">
+  <h2 class="section-title">Full Reference Table</h2>
+  <div class="search-wrap">
+    <span class="ico">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search any tool, exercise, or topic…" oninput="filterTable()">
+  </div>
+
+  <table class="qg-table" id="refTable">
+    <thead>
+      <tr><th>Topic</th><th>Tool / Step</th><th>Sub-items</th><th>Source</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Anxiety Cycle</td><td>Stimulus → FFE Response</td><td>Interpretation of danger, avoidance vs facing, relief</td><td><span class="badge">Nutshell</span></td></tr>
+      <tr><td>Anxiety Quickstart</td><td>Medical checks</td><td>Doctor, vitamins, exercise, caffeine, sleep</td><td><span class="badge">Nutshell</span></td></tr>
+      <tr><td>Anxiety Quickstart</td><td>Mindfulness practice</td><td>—</td><td><span class="badge">Nutshell</span></td></tr>
+      <tr><td>Anxiety Troubleshooting</td><td>Worry / catastrophising</td><td>—</td><td><span class="badge">Nutshell</span></td></tr>
+      <tr><td>Anxiety Troubleshooting</td><td>Body sensations / trauma</td><td>—</td><td><span class="badge">Nutshell</span></td></tr>
+      <tr><td>Anxiety Troubleshooting</td><td>Perfectionism / avoidance</td><td>—</td><td><span class="badge">Nutshell</span></td></tr>
+      <tr><td>OWICAN</td><td>Observe</td><td>Name emotions, physical sensations, thoughts as patterns</td><td><span class="badge">Nutshell</span></td></tr>
+      <tr><td>OWICAN</td><td>Willing to Feel</td><td>Grounding, NS calming, lean in</td><td><span class="badge">Nutshell</span></td></tr>
+      <tr><td>OWICAN</td><td>Investigate</td><td>Write &amp; talk, clarify messages, identify distortions</td><td><span class="badge">Nutshell</span></td></tr>
+      <tr><td>OWICAN</td><td>Choose</td><td>Locus of control, values clarification</td><td><span class="badge">Nutshell</span></td></tr>
+      <tr><td>OWICAN</td><td>Act and Accept</td><td>Small actions, accept unchangeable</td><td><span class="badge">Nutshell</span></td></tr>
+      <tr><td>Cognitive Strategies</td><td>Black &amp; White Reframing</td><td>B/W words, Both/And statements, specific details</td><td><span class="badge">Nutshell</span></td></tr>
+      <tr><td>Cognitive Strategies</td><td>Defusion for Intrusive Thoughts</td><td>Name the story, thank the mind, acknowledge without acting</td><td><span class="badge">Nutshell</span></td></tr>
+      <tr><td>Cognitive Strategies</td><td>Regret → Action</td><td>Identify values, channel energy, forgiveness</td><td><span class="badge">Nutshell</span></td></tr>
+      <tr><td>Locus of Control</td><td>Can Control</td><td>My actions, my frame, skills &amp; habits</td><td><span class="badge">Nutshell</span></td></tr>
+      <tr><td>Locus of Control</td><td>Can Influence</td><td>Relationships, feedback loops, societal contribution</td><td><span class="badge">Nutshell</span></td></tr>
+      <tr><td>Locus of Control</td><td>Can't Control</td><td>Other's actions, society, the past</td><td><span class="badge">Nutshell</span></td></tr>
+      <tr><td>Decision Paralysis</td><td>Emotion Regulation</td><td>Release fear, accept imperfection, manage discomfort</td><td><span class="badge">Nutshell</span></td></tr>
+      <tr><td>Decision Paralysis</td><td>Executive Function</td><td>Gain options, visual roadmap, break down, set deadlines</td><td><span class="badge">Nutshell</span></td></tr>
+      <tr><td>Habit Building</td><td>Intention, focus, tracking</td><td>—</td><td><span class="badge">Nutshell</span></td></tr>
+      <tr><td>Crisis / Safety</td><td>Safety Plan</td><td>Warning signs, coping strategies, support contacts</td><td><span class="badge">Nutshell</span></td></tr>
+      <tr><td>Relationship Resilience</td><td>Angels &amp; Devils Worksheet</td><td>—</td><td><span class="badge slate">Think CBT</span></td></tr>
+      <tr><td>Relationship Resilience</td><td>ACT – Acceptance, Change, Tolerate</td><td>—</td><td><span class="badge slate">Think CBT</span></td></tr>
+      <tr><td>Relationship Resilience</td><td>Unresolvable Differences</td><td>Deal breakers</td><td><span class="badge slate">Think CBT</span></td></tr>
+      <tr><td>Progress &amp; Resilience</td><td>CBT Learning Log (Ex 42)</td><td>—</td><td><span class="badge slate">Think CBT</span></td></tr>
+      <tr><td>Progress &amp; Resilience</td><td>Personal Resilience Plan (Ex 41)</td><td>Triggers, signs of unhelpful habits, relapse strategies</td><td><span class="badge slate">Think CBT</span></td></tr>
+      <tr><td>Emotional Awareness</td><td>Wheel of Emotions (Ex 39)</td><td>—</td><td><span class="badge slate">Think CBT</span></td></tr>
+      <tr><td>Emotional Awareness</td><td>Strong Feelings &amp; Beliefs</td><td>—</td><td><span class="badge slate">Think CBT</span></td></tr>
+      <tr><td>Emotional Awareness</td><td>Unhelpful Behaviours</td><td>—</td><td><span class="badge slate">Think CBT</span></td></tr>
+      <tr><td>Mindfulness</td><td>Abdominal Breathing (Ex 36)</td><td>—</td><td><span class="badge slate">Think CBT</span></td></tr>
+      <tr><td>Mindfulness</td><td>Aware Breathing (Ex 37)</td><td>—</td><td><span class="badge slate">Think CBT</span></td></tr>
+      <tr><td>Mindfulness</td><td>Five-Minute Daily Recharge (Ex 38)</td><td>—</td><td><span class="badge slate">Think CBT</span></td></tr>
+      <tr><td>Anxiety &amp; Behaviour</td><td>Graded Hierarchy (Ex 30)</td><td>—</td><td><span class="badge slate">Think CBT</span></td></tr>
+      <tr><td>Anxiety &amp; Behaviour</td><td>Behavioural Experiment (Ex 31)</td><td>Target beliefs, predictions &amp; outcomes, revised assumptions</td><td><span class="badge slate">Think CBT</span></td></tr>
+      <tr><td>Anxiety &amp; Behaviour</td><td>CBT Responsibility Pie Chart (Ex 16)</td><td>—</td><td><span class="badge slate">Think CBT</span></td></tr>
+      <tr><td>Cognitive Defusion</td><td>Time-Traveller's Log (Ex 23)</td><td>Past rumination, future worry, present mindfulness</td><td><span class="badge slate">Think CBT</span></td></tr>
+      <tr><td>Cognitive Defusion</td><td>Speed Up / Slow Down (Ex 21)</td><td>—</td><td><span class="badge slate">Think CBT</span></td></tr>
+      <tr><td>Cognitive Defusion</td><td>Word Translation (Ex 22)</td><td>—</td><td><span class="badge slate">Think CBT</span></td></tr>
+      <tr><td>Cognitive Defusion</td><td>Four Layers of Abstraction (Ex 18)</td><td>—</td><td><span class="badge slate">Think CBT</span></td></tr>
+      <tr><td>Cognitive Defusion</td><td>Noticing the Thought (Ex 17)</td><td>—</td><td><span class="badge slate">Think CBT</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+</main>
+
+<footer>Compiled from <strong>Therapy in a Nutshell</strong> &amp; <strong>Think CBT Tools and Exercises</strong> mind maps · Personal use only</footer>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+    document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+    document.getElementById('s-' + id).classList.add('visible');
+    event.currentTarget.classList.add('active');
+  }
+
+  function filterTable() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    document.querySelectorAll('#refTable tbody tr').forEach(row => {
+      row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
